@@ -1,5 +1,7 @@
 # NotProton Audio
 
+**[Download NotProton-Audio.zip](https://github.com/woahitsraj/notproton-audio/releases/latest/download/NotProton-Audio.zip)** · [Release notes and checksum](https://github.com/woahitsraj/notproton-audio/releases/latest)
+
 Follow the Mac’s current sound output while a Windows game is running. Install once and turn it on separately for any game using NotProton’s Rosetta runner. No game files or individual game IDs are required.
 
 ## Install
@@ -18,8 +20,8 @@ Built for macOS 15 or later, NotProton 1.3.1 and CrossOver 26.3 under Rosetta. W
 
 The plugin routes playback-only streams created by Wine’s Core Audio driver. It leaves the macOS default, volume and microphone alone. It cannot correct a game’s speaker mix, change its saved device ID or revive an audio engine that stops sending audio. Some games may still require a restart.
 
-Use one output switching plugin per game. If you have [Metaphor Audio Fix](https://github.com/woahitsraj/MetaphorMacosAudioFix), keep its dedicated **Follow macOS audio output** option on for that game and leave **Follow Mac sound output** off there. This plugin adapts the [original MIT-licensed routing code](https://github.com/woahitsraj/MetaphorMacosAudioFix/blob/v0.2.0/macos/FollowOutput.c).
+Use one output switching plugin per game. If you have [Metaphor Audio Fix](https://github.com/woahitsraj/MetaphorMacosAudioFix), enable **Metaphor Audio Fix → Follow macOS audio output** for that game and leave **Follow Mac sound output** off there. This plugin adapts the [original MIT-licensed routing code](https://github.com/woahitsraj/MetaphorMacosAudioFix/blob/v0.2.0/macos/FollowOutput.c).
 
 ## Build
 
-Run `./build.sh` with Apple Command Line Tools installed. The archive and checksum are written to `dist/`. The library is ad hoc signed. For diagnostics, look for `[NotProtonAudio]` in the game’s `notproton-wine.log`.
+Pushing a version tag such as `v0.1.0` publishes the ZIP and checksum on GitHub. To build locally, run `./build.sh` with Apple Command Line Tools installed. The archive and checksum are written to `dist/`. The library is ad hoc signed. For diagnostics, look for `[NotProtonAudio]` in the game’s `notproton-wine.log`.
