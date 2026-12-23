@@ -4,7 +4,7 @@ cd "$(dirname "$0")"
 root=build/NotProton-Audio
 lib="$root/audio/NotProtonAudio.dylib"
 mkdir -p "$root/audio" "$root/plugins" dist
-clang -arch x86_64 -mmacosx-version-min=15.0 -O2 -Wall -Wextra -Werror -fblocks -dynamiclib FollowOutput.c \
+clang -arch x86_64 -arch arm64 -mmacosx-version-min=15.0 -O2 -Wall -Wextra -Werror -fblocks -dynamiclib FollowOutput.c \
   -framework CoreFoundation -framework CoreAudio -framework AudioToolbox \
   -install_name @rpath/NotProtonAudio.dylib -o "$lib"
 codesign -s - -f "$lib"
