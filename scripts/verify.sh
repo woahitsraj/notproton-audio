@@ -14,7 +14,7 @@ xcrun stapler validate "dist/$name.dmg"
 ditto -x -k "dist/$name.zip" "$tmp"
 root="$tmp/NotProton-Audio"
 verify "$root/audio/NotProtonAudio.dylib"
-lipo "$root/audio/NotProtonAudio.dylib" -verify_arch x86_64
+lipo "$root/audio/NotProtonAudio.dylib" -verify_arch x86_64 arm64
 cmp README.md "$root/README.md"
 cmp LICENSE "$root/LICENSE"
 cmp notproton-audio.conf "$root/plugins/notproton-audio.conf"
